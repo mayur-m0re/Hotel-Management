@@ -1,0 +1,14 @@
+<div class="room-details">
+    <h2>Room <%= room.number %>
+    </h2>
+    <p><strong>Category:</strong>
+        <%= room.category?.name %>
+    </p>
+    <p><strong>Status:</strong>
+        <%= room.status %>
+    </p>
+    <p><strong>Features:</strong>
+        <%= room.features?.join(', ') || ' N/A' %>
+    </p>
+    <a href="/rooms" class="btn-back">Back to list</a>
+</div>

@@ -1,0 +1,31 @@
+<h2>Guests</h2>
+<a href="/guests/new" class="btn-add">Add Guest</a>
+<table class="guest-table">
+    <thead>
+        <tr>
+            <th>Name</th>
+            <th>Email</th>
+            <th>Phone</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+        <% guests.forEach(g=> { %>
+            <tr>
+                <td>
+                    <%= g.name %>
+                </td>
+                <td>
+                    <%= g.email %>
+                </td>
+                <td>
+                    <%= g.phone %>
+                </td>
+                <td>
+                    <a href="/guests/<%= g._id %>" class="btn-action">View</a> |
+                    <a href="/guests/<%= g._id %>/edit" class="btn-action">Edit</a>
+                </td>
+            </tr>
+            <% }) %>
+    </tbody>
+</table>

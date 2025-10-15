@@ -1,0 +1,57 @@
+<h2>
+    <%= booking ? "Edit Booking" : "New Booking" %>
+</h2>
+
+<form method="POST" action="<%= booking ? '/bookings/' + booking._id + '?_method=PUT' : '/bookings' %>"
+    class="booking-form">
+    <div class="form-group">
+        <label>Guest:
+            <select name="guestId" required>
+                <% guests.forEach(g=> { %>
+                    <option value="<%= g._id %>" <%=booking?.guestId?.toString()===g._id.toString()?'selected':'' %>>
+                        <%= g.name %>
+                    </option>
+                    <% }) %>
+            </select>
+        </label>
+    </div>
+
+    <div class="form-group">
+        <label>Room:
+            <select name="roomId" required>
+                <% rooms.forEach(r=> { %>
+                    <option value="<%= r._id %>" <%=booking?.roomId?.toString()===r._id.toString()?'selected':'' %>>Room
+                        <%= r.number %> - <%= r.category?.name %>
+                    </option>
+                    <% }) %>
+            </select>
+        </label>
+    </div>
+
+    <div class="form-group">
+        <label>Check-In:
+            <input type="date" name="checkIn" value="<%= booking ? booking.checkIn.toISOString().slice(0,10) : '' %>"
+                required>
+        </label>
+    </div>
+
+    <div class="form-group">
+        <label>Check-Out:
+            <input type="date" name="checkOut" value="<%= booking ? booking.checkOut.toISOString().slice(0,10) : '' %>"
+                required>
+        </label>
+    </div>
+
+    <div class="form-group">
+        <label>Status:
+            <select name="status">
+                <option value="booked" <%=booking?.status==='booked' ?'selected':'' %>>Booked</option>
+                <option value="checked_in" <%=booking?.status==='checked_in' ?'selected':'' %>>Checked In</option>
+                <option value="checked_out" <%=booking?.status==='checked_out' ?'selected':'' %>>Checked Out</option>
+                <option value="cancelled" <%=booking?.status==='cancelled' ?'selected':'' %>>Cancelled</option>
+            </select>
+        </label>
+    </div>
+
+    <button type="submit" class="btn-submit">Save</button>
+</form>

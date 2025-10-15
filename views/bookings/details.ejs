@@ -1,0 +1,15 @@
+<div class="room-details">
+    <link rel="stylesheet" href="/css/style.css">
+    <h2>Booking Details</h2>
+    <p>Guest: <%= booking.guestId?.name %>
+    </p>
+    <p>Room: <%= booking.roomId?.number %> (<%= booking.roomId?.categoryId?.name %>)</p>
+    <p>Check-In: <%= booking.checkIn.toDateString() %>
+    </p>
+    <p>Check-Out: <%= booking.checkOut.toDateString() %>
+    </p>
+    <p>Status: <%= booking.status %>
+    </p>
+
+    <a href="/bookings">Back to Bookings</a>
+</div>

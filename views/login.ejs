@@ -1,0 +1,31 @@
+<div class="container d-flex justify-content-center align-items-center" style="min-height: 80vh;">
+    <div class="card shadow-sm p-4" style="max-width: 400px; width: 100%;">
+        <h3 class="text-center mb-4">Login</h3>
+
+        <% if (error) { %>
+            <div class="alert alert-danger text-center py-2">
+                <%= error %>
+            </div>
+            <% } %>
+
+                <form method="POST" action="/auth/login">
+                    <div class="mb-3">
+                        <label for="username" class="form-label fw-semibold">Username:</label>
+                        <input type="text" id="username" name="username" class="form-control" required>
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="password" class="form-label fw-semibold">Password:</label>
+                        <input type="password" id="password" name="password" class="form-control" required>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary w-100">Login</button>
+                </form>
+
+                <p class="text-center mt-3 mb-0">
+                    Don't have an account? <a href="/auth/signup">Sign up here</a>
+                </p>
+    </div>
+</div>
+
+<%- include('partials/footer') %> <!-- keep your footer -->

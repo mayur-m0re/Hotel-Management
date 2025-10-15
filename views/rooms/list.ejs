@@ -1,0 +1,31 @@
+<h2>Rooms</h2>
+<a href="/rooms/new" class="btn-add">Add New Room</a>
+<table class="room-table">
+    <thead>
+        <tr>
+            <th>Number</th>
+            <th>Category</th>
+            <th>Status</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+        <% rooms.forEach(room=> { %>
+            <tr>
+                <td>
+                    <%= room.number %>
+                </td>
+                <td>
+                    <%= room.categoryId?.name %>
+                </td>
+                <td>
+                    <%= room.status %>
+                </td>
+                <td>
+                    <a href="/rooms/<%= room._id %>" class="btn-action">View</a> |
+                    <a href="/rooms/<%= room._id %>/edit" class="btn-action">Edit</a>
+                </td>
+            </tr>
+            <% }) %>
+    </tbody>
+</table>

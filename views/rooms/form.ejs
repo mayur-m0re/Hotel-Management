@@ -1,0 +1,36 @@
+<h2>
+    <%= room ? "Edit Room" : "Add Room" %>
+</h2>
+
+<form method="POST" action="<%= room ? '/rooms/' + room._id + '?_method=PUT' : '/rooms' %>" class="room-form">
+    <div class="form-group">
+        <label>Room Number:
+            <input type="text" name="number" value="<%= room?.number || '' %>" required>
+        </label>
+    </div>
+
+    <div class="form-group">
+        <label>Category:
+            <select name="categoryId" required>
+                <% categories.forEach(c=> { %>
+                    <option value="<%= c._id %>" <%=room?.categoryId?.toString()===c._id.toString()?'selected':'' %>><%=
+                            c.name %>
+                    </option>
+                    <% }) %>
+            </select>
+        </label>
+    </div>
+
+    <div class="form-group">
+        <label>Status:
+            <select name="status">
+                <option value="available" <%=room?.status==='available' ?'selected':'' %>>Available</option>
+                <option value="occupied" <%=room?.status==='occupied' ?'selected':'' %>>Occupied</option>
+                <option value="maintenance" <%=room?.status==='maintenance' ?'selected':'' %>>Maintenance</option>
+                <option value="reserved" <%=room?.status==='reserved' ?'selected':'' %>>Reserved</option>
+            </select>
+        </label>
+    </div>
+
+    <button type="submit" class="btn-submit">Save</button>
+</form>

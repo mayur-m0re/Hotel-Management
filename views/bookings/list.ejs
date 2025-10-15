@@ -1,0 +1,39 @@
+<h2>Bookings</h2>
+<a href="/bookings/new" class="btn-add">Create Booking</a>
+<table class="booking-table">
+    <thead>
+        <tr>
+            <th>Guest</th>
+            <th>Room</th>
+            <th>Check-In</th>
+            <th>Check-Out</th>
+            <th>Status</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+        <% bookings.forEach(b=> { %>
+            <tr>
+                <td>
+                    <%= b.guestId?.name || 'N/A' %>
+                </td>
+                <td>
+                    <%= b.roomId?.number %> (<%= b.roomId?.categoryId?.name || 'N/A' %>)
+                </td>
+                <td>
+                    <%= b.checkIn.toDateString() %>
+                </td>
+                <td>
+                    <%= b.checkOut.toDateString() %>
+                </td>
+                <td>
+                    <%= b.status %>
+                </td>
+                <td>
+                    <a href="/bookings/<%= b._id %>" class="btn-action">View</a> |
+                    <a href="/bookings/<%= b._id %>/edit" class="btn-action">Edit</a>
+                </td>
+            </tr>
+            <% }) %>
+    </tbody>
+</table>

@@ -1,0 +1,25 @@
+<h2>
+    <%= guest ? "Edit Guest" : "Add Guest" %>
+</h2>
+
+<form method="POST" action="<%= guest ? '/guests/' + guest._id + '?_method=PUT' : '/guests' %>" class="guest-form">
+    <div class="form-group">
+        <label>Name:
+            <input type="text" name="name" value="<%= guest?.name || '' %>" required>
+        </label>
+    </div>
+
+    <div class="form-group">
+        <label>Email:
+            <input type="email" name="email" value="<%= guest?.email || '' %>" required>
+        </label>
+    </div>
+
+    <div class="form-group">
+        <label>Phone:
+            <input type="text" name="phone" value="<%= guest?.phone || '' %>">
+        </label>
+    </div>
+
+    <button type="submit" class="btn-submit">Save</button>
+</form>
